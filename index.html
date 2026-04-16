@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Estetica Landing Page</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#634e46",
+                        "primary": "#634e47",
+                        "secondary-fixed-dim": "#eebba7",
+                        "outline-variant": "#d3c3be",
+                        "background": "#fcf9f5",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#ebe8e4",
+                        "secondary-fixed": "#ffdbcd",
+                        "on-secondary-container": "#795242",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#ddc0b7",
+                        "surface-container-highest": "#e5e2de",
+                        "surface-container-low": "#f6f3ef",
+                        "outline": "#817470",
+                        "surface-tint": "#705a52",
+                        "on-background": "#1c1c1a",
+                        "secondary": "#7c5545",
+                        "on-tertiary-container": "#ffe8e0",
+                        "tertiary-container": "#7d665e",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#fadcd2",
+                        "inverse-on-surface": "#f3f0ec",
+                        "tertiary-fixed-dim": "#ddc1b7",
+                        "on-secondary-fixed": "#2f1408",
+                        "on-primary-fixed": "#271812",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e5e2de",
+                        "on-primary-fixed-variant": "#56423b",
+                        "on-primary-container": "#ffe8e1",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#623e2f",
+                        "on-surface-variant": "#4f4441",
+                        "on-tertiary-fixed": "#271812",
+                        "inverse-surface": "#31302e",
+                        "secondary-container": "#fdc9b4",
+                        "primary-container": "#7d665e",
+                        "surface": "#fcf9f5",
+                        "surface-dim": "#dcdad6",
+                        "surface-container": "#f0ede9",
+                        "inverse-primary": "#ddc0b7",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#56423b",
+                        "on-surface": "#1c1c1a",
+                        "primary-fixed": "#fadcd2",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#fcf9f5",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Noto Serif"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .organic-shape-1 {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        }
+
+        .editorial-mask {
+            clip-path: ellipse(80% 100% at 50% 0%);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-on-surface font-body selection:bg-secondary-container selection:text-on-secondary-container">
+
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-[#fcf9f5]/90 dark:bg-[#1c1c1a]/95 backdrop-blur-md border-b border-outline-variant/10">
+        <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+            <a href="#" class="text-2xl font-serif italic text-primary dark:text-[#fcf9f5] z-[60]">
+                Logo Estética
+            </a>
+
+            <div class="hidden md:flex gap-8 items-center font-['Noto_Serif'] tracking-wide">
+                <a class="text-[#7d665e] hover:text-primary transition-colors duration-300" href="#about">Sobre Mí</a>
+                <a class="text-[#7d665e] hover:text-primary transition-colors duration-300" href="#services">Que Hago</a>
+                <a class="text-[#7d665e] hover:text-primary transition-colors duration-300" href="#contact">Contacto</a>
+                <a href="https://wa.me/34666000000?text=Hola%20Emprendedor,%20me%20gustaría%20reservar%20una%20cita."
+                    target="_blank"
+                    class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label text-sm font-semibold tracking-wider hover:bg-primary-container transition-all active:scale-95 duration-200">
+                    Reservar
+                </a>
+            </div>
+
+            <button id="menu-btn" class="md:hidden z-[60] text-primary p-2 flex items-center justify-center"
+                aria-label="Menu">
+                <span id="menu-icon"
+                    class="material-symbols-outlined text-3xl transition-transform duration-300">menu</span>
+            </button>
+        </div>
+
+        <div id="mobile-menu"
+            class="fixed top-0 right-0 w-full h-[100dvh] bg-[#fcf9f5] dark:bg-[#1c1c1a] z-[55] flex flex-col items-center justify-center gap-8 transition-transform duration-500 ease-in-out transform translate-x-full md:hidden shadow-2xl">
+            <a class="text-primary text-2xl font-headline mobile-link" href="#about">Sobre Mí</a>
+            <a class="text-[#7d665e] hover:text-primary transition-colors duration-300" href="#services">Que Hago</a>
+            <a class="text-primary text-2xl font-headline mobile-link" href="#contact">Contacto</a>
+            <a href="https://wa.me/34666000000?text=Hola%20Emprendedor,%20me%20gustaría%20reservar%20una%20cita."
+                target="_blank"
+                class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label text-sm font-semibold tracking-wider hover:bg-primary-container transition-all active:scale-95 duration-200">
+                Reservar Ahora
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <section class="relative min-h-[921px] flex items-center overflow-hidden px-5 md:px-12 py-20">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
+                <div class="space-y-8">
+                    <span
+                        class="inline-block px-4 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-xs font-bold tracking-[0.2em] uppercase">Estética
+                        a Domicilio</span>
+                    <h1 class="font-headline text-5xl md:text-7xl text-primary leading-tight">
+                        Belleza y Cuidado Profesional en la <span class="italic">Comodidad</span> de tu Hogar
+                    </h1>
+                    <p class="text-on-surface-variant text-base md:text-xl max-w-md leading-relaxed">
+                        Tratamientos personalizados que realzan tu belleza natural sin salir de casa. Experiencia spa
+                        premium donde tú estés.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="https://wa.me/34666000000?text=Hola%20Emprendedor,%20me%20gustaría%20reservar%20una%20cita."
+                            target="_blank"
+                            class="bg-primary text-on-primary px-8 py-4 rounded-full font-semibold hover:shadow-xl hover:shadow-primary/20 transition-all flex items-center gap-2">
+                            Reserva tu Cita
+                            <span class="material-symbols-outlined text-xl">calendar_today</span>
+                        </a>
+
+                        <a href="#services"
+                            class="px-8 py-4 rounded-full border-2 border-outline-variant text-primary font-semibold hover:bg-surface-container transition-colors">
+                            Ver Servicios
+                        </a>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <div
+                        class="absolute inset-0 bg-secondary-container/20 organic-shape-1 scale-110 -rotate-6 transition-transform group-hover:rotate-0 duration-700">
+                    </div>
+                    <div class="relative rounded-xl overflow-hidden shadow-2xl aspect-[4/5]">
+                        <img alt="Professional beauty treatment" class="w-full h-full object-cover"
+                            data-alt="Close-up of a peaceful woman receiving a facial massage in a serene setting with warm, soft golden lighting and linen textures"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6imq_h-bmdjMJJ-bTdx-SaxHFbnLYqjy-8anXcykkq7lgc-8peWRxZCx5LAIYQCiyx2tWhIB1BE00papdkVYxhyFEZnwOPXX-4r0c4uC-lB4cwF4LbS0V-bNFIc1haUa-x4LtKNcA26BwJF3CRGHoqk840Jd1ss3bzLW1NHzOWP5G-NF9eOYY8WGGFKjZahvrpKqVZ1YR0H0iBQFDzZ8DRlvBsf5GgL6IfEYjglZz1WPg8tPhUrpzxSSVTf3vqu_PvhyCvm1x" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Background Motif -->
+            <div class="absolute -right-20 top-1/4 opacity-10 pointer-events-none">
+                <span class="material-symbols-outlined text-[30rem] text-primary">spa</span>
+            </div>
+        </section>
+
+        <!-- Services Section (Bento Grid Style) -->
+        <section class="py-24 bg-surface-container-low px-6 md:px-12" id="services">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                    <div>
+                        <h2 class="font-headline text-4xl md:text-5xl text-primary mb-4">Nuestros Servicios</h2>
+                        <p class="text-on-surface-variant max-w-lg">Cuidado especializado con productos de alta gama y
+                            técnicas vanguardistas adaptadas a tus necesidades.</p>
+                    </div>
+                    <div class="hidden md:block h-px flex-grow mx-12 bg-outline-variant/30"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <!-- Eye Design Card -->
+                    <div
+                        class="md:col-span-2 bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-between group hover:bg-white transition-colors">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center">
+                                <span class="material-symbols-outlined text-on-secondary-container">visibility</span>
+                            </div>
+                            <h3 class="font-headline text-2xl text-primary">Diseño de Cejas</h3>
+                            <p class="text-on-surface-variant">Realzamos tu mirada con técnicas de pelo a pelo y
+                                sombreado personalizado para un acabado natural y definido.</p>
+                        </div>
+                        <div class="mt-8 overflow-hidden rounded-lg aspect-[16/9]">
+                            <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                                data-alt="Detail shot of professional eyebrow microblading process with precise tools and soft focused lighting"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW9rEKhfH_aCtBpuAyseJTrRs1jsmI2ew_A8UVk9joFtW_ODUvXkpaww__9v1Is176WGcVlsOINYUBsVBazVkW3XLF_ZUZr9aH3Go6NiaL4OU_BTEhYotkWb7HSdmFhpmKhB8ovC7QvMEimSsO6PsISWll_-BitEFWbcTfy5NbZFVhZmge61C-bgBh1RDHzrzMKFgWkkWsgAc1DOLVxvY9sbyWCcR2YwVAAZDwu428qFeVMSfJ4C4fpZ2g-GJkzAOwtzFpgHhI" />
+                        </div>
+                    </div>
+                    <!-- Waxing Card -->
+                    <div class="bg-primary text-on-primary p-8 rounded-xl flex flex-col space-y-6">
+                        <div class="w-12 h-12 rounded-full bg-on-primary/10 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-on-primary">content_cut</span>
+                        </div>
+                        <h3 class="font-headline text-2xl">Depilación con Cera</h3>
+                        <p class="text-on-primary/80 text-sm leading-relaxed">Piel suave y cuidada con productos que
+                            minimizan la irritación y garantizan resultados duraderos.</p>
+                        <ul class="space-y-2 pt-4">
+                            <li class="flex items-center gap-2 text-xs"><span
+                                    class="material-symbols-outlined text-sm">check_circle</span> Piernas completas</li>
+                            <li class="flex items-center gap-2 text-xs"><span
+                                    class="material-symbols-outlined text-sm">check_circle</span> Diseño de área</li>
+                            <li class="flex items-center gap-2 text-xs"><span
+                                    class="material-symbols-outlined text-sm">check_circle</span> Cuidado
+                                post-depilatorio</li>
+                        </ul>
+                    </div>
+                    <!-- Warts Card -->
+                    <div
+                        class="bg-secondary-container text-on-secondary-container p-8 rounded-xl flex flex-col justify-between">
+                        <h3 class="font-headline text-2xl">Eliminación de Verrugas</h3>
+                        <p class="text-sm">Tratamiento seguro, efectivo y con mínimas molestias para recuperar la
+                            uniformidad de tu piel.</p>
+                        <div class="bg-white/30 backdrop-blur rounded-lg p-4 mt-6">
+                            <span class="text-xs font-bold uppercase tracking-widest block mb-2">Protocolo</span>
+                            <p class="text-[10px] uppercase font-semibold">Evaluación + Procedimiento + Seguimiento</p>
+                        </div>
+                    </div>
+                    <!-- Hair Card -->
+                    <div
+                        class="md:col-span-4 bg-surface-container-highest p-8 rounded-xl grid md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-6">
+                            <h3 class="font-headline text-3xl text-primary">Cabello &amp; Estilo</h3>
+                            <p class="text-on-surface-variant">Desde el Alisado Brasileño más sedoso hasta hidrataciones
+                                profundas y tintes vibrantes.</p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-white/50 p-4 rounded-lg border border-outline-variant/20">
+                                    <span class="font-bold text-primary block">Alisado</span>
+                                    <span class="text-xs text-on-surface-variant italic">Técnica brasileña</span>
+                                </div>
+                                <div class="bg-white/50 p-4 rounded-lg border border-outline-variant/20">
+                                    <span class="font-bold text-primary block">Color</span>
+                                    <span class="text-xs text-on-surface-variant">Tinte e hidratación</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="h-64 rounded-xl overflow-hidden">
+                            <img class="w-full h-full object-cover"
+                                data-alt="Lush healthy shiny dark hair being professionally treated in a modern salon setting with bright atmospheric light"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD80b6f8btwmRdYT1FSQRjJj9E4GAqvtVfjqoqZa78D3LZJogxLL-RYNLj_HJX9i8aLn99gWyGFzyz_PCziHSYD48Ra4emCj4QDbY4IWdq5fwmDHa7WRkUAAB2Uigi8pdZrM1XXgViIWiwzLldoJl0fjCMKQjIUD3RlvNXE5UGMg2HQDp8-rYnpM1NCSU3wU9wkEmcKJzEs4WtEK7PubLDf-H-wNW-ktgKZuiPSQPRtqCJ8rWGCEOH8Ok9ffLQ1zxV2-Yw05Ur7" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+        <!-- About Section -->
+        <section class="py-24 px-6 md:px-12 overflow-hidden" id="about">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-16 items-center">
+                <div class="w-full md:w-1/2 relative">
+                    <div
+                        class="absolute -left-12 -bottom-12 w-48 h-48 bg-primary/5 organic-shape-1 -z-10 animate-pulse">
+                    </div>
+                    <img alt="Estética Professional"
+                        class="w-full rounded-2xl shadow-xl object-cover aspect-[3/4]"
+                        data-alt="Portrait of a sophisticated female esthetician in professional attire, smiling warmly in a minimalist, light-filled studio"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnS5z726ATL1Fz9LxzTu2EaL9OzGjwREyu5TZ2nAXrdmWL7fawduuobVnC3WbRuo_6aCxfOPcoO_ZF3Z-SqjW9XGkZDg14XwY-LkTpsqsbt63STQx9iDHjD5FgZJT8cnw2qSkOMAsrVjbaGoeV06GHSQA6A_M54aJzGj4Ib_OSSrDThPNgKLrrCAXlVnjGL7_meH2_rfwyOh68T-gM5MFAvAD_3n2B8bMhFoyUkPi3nz7IMqi_87KwnR1FwGYhSwp6N2UuX5od" />
+                </div>
+                <div class="w-full md:w-1/2 space-y-8">
+                    <h2 class="font-headline text-4xl text-primary">Pasión por el Detalle</h2>
+                    <div class="space-y-6 text-on-surface-variant leading-relaxed text-lg">
+                        <p>
+                            En EMPRESA Estética, creemos que el autocuidado no debería ser un lujo difícil de alcanzar.
+                            Nuestra filosofía se basa en llevar la excelencia del centro de belleza directamente a tu
+                            santuario personal: tu hogar.
+                        </p>
+                        <p>
+                            Cada tratamiento se realiza con una meticulosa atención al detalle, utilizando solo
+                            productos certificados y las herramientas más avanzadas del mercado. Aporta años de
+                            experiencia y una mano experta para garantizar que cada cliente se sienta renovado, seguro y
+                            naturalmente radiante.
+                        </p>
+                        <div class="flex items-center gap-4 text-primary font-bold italic pt-4">
+                            <span class="w-12 h-[1px] bg-primary"></span>
+                            Excelencia en cada toque
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Contact Section -->
+        <section class="py-24 px-6 md:px-12" id="contact">
+            <div
+                class="max-w-7xl mx-auto bg-surface-container-low rounded-xl overflow-hidden flex flex-col md:flex-row shadow-2xl">
+                <div class="w-full md:w-2/5 bg-primary p-12 text-on-primary flex flex-col justify-between">
+                    <div class="space-y-6">
+                        <h2 class="font-headline text-3xl">Agenda tu cita hoy mismo</h2>
+                        <p class="text-on-primary/80">Estamos encantados de atenderte y resolver cualquier duda sobre
+                            nuestros servicios a domicilio.</p>
+                        <div class="space-y-4 pt-8">
+                            <div class="flex items-center gap-4">
+                                <span
+                                    class="material-symbols-outlined p-2 bg-on-primary/10 rounded-full">phone_iphone</span>
+                                <div>
+                                    <p class="text-xs opacity-70 uppercase tracking-widest">Llámanos o WhatsApp</p>
+                                    <p class="text-xl font-bold">666 00 00 00</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span
+                                    class="material-symbols-outlined p-2 bg-on-primary/10 rounded-full">location_on</span>
+                                <div>
+                                    <p class="text-xs opacity-70 uppercase tracking-widest">Zona de Servicio</p>
+                                    <p class="text-lg">Atención a domicilio premium</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-12 border-t border-on-primary/20">
+                        <p class="italic">"La belleza comienza en el momento en que decides ser tú misma."</p>
+                    </div>
+                </div>
+                <div class="w-full md:w-3/5 p-12 bg-white">
+
+                    <!-- Formulario de WhatsApp -->
+                    <form id="whatsapp-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="flex flex-col gap-2">
+                            <label class="font-label text-sm text-on-surface-variant font-semibold">Nombre
+                                Completo</label>
+                            <input id="form-name" required
+                                class="bg-surface-container-low border-none rounded-lg p-3 focus:ring-2 focus:ring-primary/20 transition-all"
+                                placeholder="Tu nombre" type="text" />
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="font-label text-sm text-on-surface-variant font-semibold">Servicio de
+                                Interés</label>
+                            <select id="form-service"
+                                class="bg-surface-container-low border-none rounded-lg p-3 focus:ring-2 focus:ring-primary/20 transition-all">
+                                <option>Diseño de Cejas</option>
+                                <option>Depilación con Cera</option>
+                                <option>Eliminación de Verrugas</option>
+                                <option>Servicios de Cabello</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-2 md:col-span-2">
+                            <label class="font-label text-sm text-on-surface-variant font-semibold">Tu Mensaje</label>
+                            <textarea id="form-message" required
+                                class="bg-surface-container-low border-none rounded-lg p-3 focus:ring-2 focus:ring-primary/20 transition-all"
+                                placeholder="¿Cómo podemos ayudarte?" rows="4"></textarea>
+                        </div>
+                        <div class="md:col-span-2 pt-4">
+                            <button type="submit"
+                                class="w-full bg-secondary-container text-on-secondary-container py-4 rounded-full font-bold hover:bg-secondary-fixed transition-colors flex items-center justify-center gap-3">
+                                Enviar a WhatsApp
+                                <span class="material-symbols-outlined">send</span>
+                            </button>
+                        </div>
+                    </form>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="w-full rounded-t-[3rem] mt-20 bg-[#f6f3ef] dark:bg-[#2a2a28] flex flex-col md:flex-row justify-between items-center px-12 py-16 gap-8">
+        <div class="space-y-4 text-center md:text-left">
+            <span class="text-lg font-serif text-[#634e47] dark:text-[#fcf9f5]">Estética</span>
+            <p class="font-['Manrope'] text-sm text-[#634e47] dark:text-[#e5e2de]">© 2024 Estética. All rights
+                reserved.</p>
+        </div>
+        <div class="flex flex-col md:flex-row gap-8 items-center font-['Manrope'] text-sm">
+            <a class="text-[#7d665e] hover:opacity-70 transition-opacity focus:ring-2 focus:ring-[#7d665e]"
+                href="#">Privacy Policy</a>
+            <a class="text-[#7d665e] hover:opacity-70 transition-opacity focus:ring-2 focus:ring-[#7d665e]"
+                href="#">Terms of Service</a>
+            <span class="text-[#634e47] font-semibold">Contact: 666 00 00 00</span>
+        </div>
+        <div class="flex gap-4">
+            <div class="flex gap-4">
+                <a href="https://www.instagram.com/TU_USUARIO" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/50 flex items-center justify-center text-primary hover:bg-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+
+                <a href="https://wa.me/34673245325" target="_blank"
+                    class="w-10 h-10 rounded-full bg-white/50 flex items-center justify-center text-primary hover:bg-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-7.6-11.7 8.38 8.38 0 0 1 3.8.9L21 3z">
+                        </path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
